@@ -1,0 +1,28 @@
+CREATE TABLE users(
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(250),
+    email VARCHAR(250) UNIQUE,
+    password VARCHAR(250),
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE shorturls(
+    id SERIAL PRIMARY KEY,
+    original_url VARCHAR(500),
+    short_code VARCHAR(10) UNIQUE,
+    user_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE clicks(
+    id SERIAL PRIMARY KEY,
+    short_url_id INT,
+    clicked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    referrer VARCHAR(100),
+    agent VARCHAR(100),
+
+    CONSTRAINT fk_shorturl FOREIGN KEY(short_url_id) REFERENCES shorturls(id)
+);
